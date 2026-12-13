@@ -212,12 +212,12 @@
     h.push('<h2 tabindex="-1" id="dTitle">' + esc(m.n) + '</h2>');
 
     if (m.easy) {
-      h.push('<section class="spot spot-easy"><h3>有易讀本</h3><p>' + esc(m.easy.t) + '</p><p class="spot-links">' +
+      h.push('<section class="spot spot-easy"><h3>有易讀本 <button type="button" class="q terms-open" data-t="easy">這是什麼？</button></h3><p>' + esc(m.easy.t) + '</p><p class="spot-links">' +
         srcLink(m.easy.url, '開啟易讀本') + srcLink(m.easy.src) + '</p></section>');
     }
     if (m.soc) {
       var tags = [m._f.social ? '社會處方箋' : '', m._f.dementia ? '失智友善' : '', m._f.senior ? '樂齡方案' : ''].filter(Boolean).join('・');
-      h.push('<section class="spot spot-social"><h3>' + tags + '</h3><p>' + esc(m.soc.t) + '</p><p class="spot-links">' +
+      h.push('<section class="spot spot-social"><h3>' + tags + ' <button type="button" class="q terms-open" data-t="social">這是什麼？</button></h3><p>' + esc(m.soc.t) + '</p><p class="spot-links">' +
         srcLink(m.soc.src) + '</p></section>');
     }
 
@@ -379,7 +379,38 @@
   var about = $('about');
   $('aboutBtn').addEventListener('click', function () { about.showModal(); });
   about.addEventListener('click', function (e) { if (e.target === about) about.close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open && !about.open) closeDetail(); });
+  // 名詞白話說明
+  var terms = $('terms');
+  function openTerms(which) {
+    if (about.open) about.close();
+    terms.showModal();
+    var el = which && $('term-' + which);
+    terms.scrollTop = el ? el.offsetTop - 12 : 0;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.terms-open');
+    if (b) { openTerms(b.dataset.t); return; }
+    var g = e.target.closest('.term-go');
+    if (g) {
+      terms.close();
+      state.flags = {}; state.flags[g.dataset.k] = true; reset(); render();
+      if (window.innerWidth < 900) setView('list');
+    }
+  });
+  terms.addEventListener('click', function (e) { if (e.target === terms) terms.close(); });
+  // 認定標準
+  var crit = $('criteria');
+  document.querySelectorAll('.crit-open').forEach(function (b) {
+    b.addEventListener('click', function () { if (about.open) about.close(); crit.showModal(); crit.scrollTop = 0; });
+  });
+  crit.addEventListener('click', function (e) { if (e.target === crit) crit.close(); });
+  crit.querySelectorAll('[data-n]').forEach(function (el) {
+    var ks = el.dataset.n.split('+');
+    var n = ALL.filter(function (m) { return ks.every(function (k) { return m._f[k]; }); }).length;
+    el.textContent = (ks.length > 1 ? '（符合 ' : '') + n + ' 間' + (ks.length > 1 ? '）' : '');
+  });
+  if (META.updated) $('critDate').textContent = '資料整理日期：' + META.updated + '。';
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open && !about.open && !crit.open && !terms.open) closeDetail(); });
 
   render();
   var hash = decodeURIComponent(location.hash.slice(1));

@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin>
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body data-view="map">
 <a class="skip" href="#list">跳到館所清單</a>
@@ -40,7 +40,8 @@
         <input type="search" id="q" placeholder="搜尋館名、地址或關鍵字" autocomplete="off">
       </label>
 
-      <p class="label" id="pickLabel">我想找</p>
+      <p class="label" id="pickLabel">我想找 <button type="button" class="link crit-open">這些標籤怎麼認定？</button></p>
+      <button type="button" class="term-bar terms-open">第一次聽到「易讀本」「社會處方箋」？<b>看白話說明</b></button>
       <div class="picks" id="picks" role="group" aria-labelledby="pickLabel"></div>
 
       <div class="row">
@@ -66,6 +67,7 @@
     <footer class="foot">
       <p>館所基本資料與無障礙設施取自文化部「<a href="https://museums.moc.gov.tw/" target="_blank" rel="noopener">博物之島</a>」公開資料；易讀本、社會處方箋等特色為人工查證並附上出處。</p>
       <p>服務內容可能調整，出發前請再向館方確認。<span id="updated"></span></p>
+      <p><button type="button" class="link crit-open">查看各項篩選的認定標準與資料來源</button></p>
     </footer>
   </aside>
 
@@ -93,10 +95,12 @@
     <section>
       <h3><b>2</b>讓更多人知道「易讀本」</h3>
       <p>易讀本用短句、大字和圖片，把展覽與參觀資訊說得簡單清楚。心智障礙者、小朋友、失智的長輩，都能靠它自己看懂、參與其中。</p>
+      <p><button type="button" class="link terms-open" data-t="easy">易讀本長什麼樣子？</button></p>
     </section>
     <section>
       <h3><b>3</b>博物館也能是一張「社會處方箋」</h3>
       <p>社會處方箋（social prescribing）是由醫療或照顧人員，把人轉介到社區裡的活動，用參與和陪伴來照顧健康。走進博物館看展、動手做、聊回憶，就是其中一種。</p>
+      <p><button type="button" class="link terms-open" data-t="social">社會處方箋怎麼拿到？</button></p>
     </section>
   </div>
   <h3 class="howto">怎麼用</h3>
@@ -105,13 +109,112 @@
     <li>選縣市或按「離我最近」，安排這個週末要去哪裡。</li>
     <li>點任何一間館，可以看到開放時間、票價、友善設施，並直接開啟導航。</li>
   </ul>
+  <p><button type="button" class="btn crit-open">查看各項篩選的認定標準</button></p>
   <p class="fine">資料說明：館所基本資料、設施與無障礙服務來自文化部「博物之島」各館自行填報的公開資料；沒有標示的項目代表「尚未填報或尚未查證」，不代表該館沒有提供。易讀本、社會處方箋、失智友善等特色由本站查證並附出處連結。發現錯誤或想補充，歡迎按右下角的回報按鈕。</p>
+</dialog>
+
+<dialog id="terms" aria-labelledby="termsTitle">
+  <form method="dialog"><button class="close" aria-label="關閉">×</button></form>
+  <h2 id="termsTitle">兩個名詞，一次看懂</h2>
+
+  <section class="term term-easy" id="term-easy">
+    <h3>易讀本是什麼？</h3>
+    <p class="term-one">把資訊改寫成「容易讀、容易懂」的版本。英文叫 Easy Read。</p>
+    <div class="term-demo" aria-label="一般寫法和易讀寫法的比較">
+      <div><span>一般的寫法</span><p>本館開放時間為週二至週日上午九時至下午五時，週一休館，逢國定假日照常開放。</p></div>
+      <div class="demo-easy"><span>易讀的寫法</span><p>星期二到星期日有開。<br>早上 9 點開門。<br>下午 5 點關門。<br>星期一休息。</p></div>
+    </div>
+    <h4>它長什麼樣子</h4>
+    <ul>
+      <li>句子短，一句話只講一件事。</li>
+      <li>用大家平常會說的字，不用難懂的詞。</li>
+      <li>字比較大，行距比較寬。</li>
+      <li>每一段旁邊配一張圖或照片，幫忙理解。</li>
+      <li>做好之後，通常會請心智障礙者先試讀，確認真的看得懂。</li>
+    </ul>
+    <h4>誰用得到</h4>
+    <ul>
+      <li>心智障礙者：可以自己看懂、自己決定想看什麼。</li>
+      <li>小朋友：剛開始認字，也能跟著讀。</li>
+      <li>失智的長輩：內容簡單、有圖，比較不會慌。</li>
+      <li>剛學中文的人，或不習慣讀長篇文字的人。</li>
+    </ul>
+    <h4>去博物館時怎麼用</h4>
+    <p>出發前先下載，和家人一起看：怎麼去、怎麼買票、裡面有什麼、有哪些規定。先知道會發生什麼事，到了現場就比較安心。參觀時也可以拿著對照展品。</p>
+    <p><button type="button" class="btn term-go" data-k="easy">看看哪些館有易讀本</button></p>
+  </section>
+
+  <section class="term term-social" id="term-social">
+    <h3>社會處方箋是什麼？</h3>
+    <p class="term-one">醫師除了開藥，也可以「開」一項活動給你。英文叫 social prescribing，也有人翻成「社交處方箋」。</p>
+    <p>有些不舒服，光靠吃藥不夠：一個人在家太久、很少跟人說話、心情悶、記性慢慢退步。這時候，醫師或照顧人員會建議你去參加社區裡的活動，例如逛博物館、畫畫、種花、運動。這張「去參加活動」的建議，就是社會處方箋。</p>
+    <h4>在博物館大概是這樣進行</h4>
+    <ol>
+      <li>醫師、個管師或照顧單位評估後，開一張處方箋或幫忙轉介。</li>
+      <li>拿著處方箋到合作的博物館，長輩和一位陪伴的家人通常可以免費入館。</li>
+      <li>館方安排適合的內容：慢慢走的導覽、摸得到的文物、動手做、聊以前的事。</li>
+    </ol>
+    <h4>為什麼是博物館</h4>
+    <p>博物館安靜、安全、有座位和無障礙設施；老物件和老照片容易勾起回憶，讓人願意開口聊天。對照顧的家人來說，也是一起出門、喘口氣的機會。</p>
+    <h4>怎麼拿到</h4>
+    <ul>
+      <li>目前在臺灣多半是給失智者和照顧者，要由合作醫院的門診或失智共同照護中心開立。</li>
+      <li>可以問問自己的醫師、個管師，或住家附近的失智據點。</li>
+      <li>每間館合作的醫院和參加方式不一樣，本站各館的說明裡有寫。</li>
+      <li>沒有處方箋也沒關係，一樣可以自己安排去博物館走走。</li>
+    </ul>
+    <p><button type="button" class="btn term-go" data-k="social">看看哪些館有社會處方箋</button></p>
+  </section>
+</dialog>
+
+<dialog id="criteria" aria-labelledby="critTitle">
+  <form method="dialog"><button class="close" aria-label="關閉">×</button></form>
+  <h2 id="critTitle">這些標籤怎麼認定</h2>
+  <p class="crit-lead">每個篩選條件的資料來源與判斷標準都寫在這裡。分成兩類：<b class="t-own">本站另外查證</b>的，以及直接採用<b class="t-moc">文化部「博物之島」</b>各館自行填報的公開資料。</p>
+
+  <h3 class="crit-h t-own">本站查證（館所介紹頁都附「查看出處」連結）</h3>
+  <dl class="crit">
+    <dt><span class="b b-easy">易讀本</span><small data-n="easy"></small></dt>
+    <dd>館方有出版易讀版的參觀指南、展覽手冊或館舍簡介，而且找得到官方頁面佐證。來源：衛福部社家署 CRPD「易讀專區－文化觀光」清單、臺北市文化局「文化場館易讀手冊」、文化部「友善措施服務介紹網」、各館官網與縣市文化局新聞稿。只在館內發紙本、沒有上網的館可能漏掉。</dd>
+    <dt><span class="b b-social">社會處方箋</span><small data-n="social"></small></dt>
+    <dd>館方明確以「社會處方箋」「博物館處方箋」「藝術處方」等名義，與醫院或照顧單位合作。來源：各館官網與新聞稿、合作醫院公告、縣市政府新聞稿與新聞報導。多數需要醫師開立或單位轉介，一般民眾不能直接報名，參加方式寫在各館說明裡。</dd>
+    <dt><span class="b b-dementia">失智友善</span><small data-n="dementia"></small></dt>
+    <dd>有專為失智者與照顧者設計的導覽、活動或教具（如記憶箱、認知牌卡）。來源同上。</dd>
+    <dt><span class="b b-senior">樂齡方案</span><small data-n="senior"></small></dt>
+    <dd>有 55 或 65 歲以上長者專屬的課程、導覽或活動。來源同上。</dd>
+    <dt><span class="b">視障服務</span><span class="b">聽障服務</span><span class="b b-stroller">嬰兒車借用</span></dt>
+    <dd>只查了 60 間規模較大的館，來源是各館官網的無障礙服務或參觀資訊頁。視障服務指口述影像、觸摸導覽、點字或專為視障者設計的有聲導覽；聽障服務指手語導覽、手語影片或聽覺輔助。其他館沒有標示，是因為還沒查，不代表沒有。</dd>
+  </dl>
+  <p class="crit-warn">查證資料的限制：臺南的臺文館、成大博物館、奇美博物館，「社會處方箋」標示只來自 2020 年成大 LiHA Pass 新聞稿，現況未確認；臺中有七間館只出現在亞洲大學「藝術×博物館處方箋」計畫的合作名單，未逐一向館方核對；故宮與奇美的無障礙服務來自搜尋結果摘要，未能直接讀到官網原文。</p>
+
+  <h3 class="crit-h t-moc">採用文化部「博物之島」的填報資料</h3>
+  <dl class="crit">
+    <dt><span class="b b-ramp">輪椅好走</span><small data-n="ramp"></small></dt>
+    <dd>館方勾選了「無障礙通道（坡道）」或「整體動線便於輪椅、手推車通行」其中一項。上方「輪椅好走」快速按鈕會再加上「無障礙廁所」這個條件<small data-n="ramp+wc"></small>。</dd>
+    <dt><span class="b b-lift">無障礙電梯</span><span class="b b-wc">無障礙廁所</span><span class="b">無障礙車位</span><span class="b b-charge">電動輪椅充電</span></dt>
+    <dd>館方勾選了同名項目。</dd>
+    <dt><span class="b b-aid">輔具借用</span><small data-n="aid"></small></dt>
+    <dd>館方勾選了「輔具借用」，或本站查到可借用輪椅。</dd>
+    <dt><span class="b">友善導覽</span><small data-n="guide"></small></dt>
+    <dd>館方勾選了「友善導覽」。各館的做法差異很大，建議先打電話問清楚內容。</dd>
+    <dt><span class="b b-kids">兒童／親子區</span><small data-n="kids"></small></dt>
+    <dd>館方勾選了「兒童或親子館／區」，或本站查到有兒童專區。這就是「帶孩子去」按鈕的條件。</dd>
+    <dt><span class="b b-nursing">哺集乳室</span><span class="b">餐飲區</span></dt>
+    <dd>館方勾選了同名項目。</dd>
+    <dt><span class="b">停車場</span><small data-n="park"></small></dt>
+    <dd>館方勾選了「停車場」，或本站查到館方有停車場、緊鄰公有停車場。這就是「雨天開車去」按鈕的條件；它只看有沒有停車場，沒有判斷場館是不是室內，所以動物園、遺址公園也會出現。</dd>
+    <dt><span class="b">免費參觀</span><small data-n="free"></small></dt>
+    <dd>館方填報的票價只有「全部免費」一種。對特定對象免費（如身心障礙者、65 歲以上）的館不算在內，請看各館的票價表。</dd>
+  </dl>
+  <p class="crit-warn">填報資料的限制：這些項目由各館自行勾選，本站沒有到現場確認。館方沒勾選的項目不會被篩出來，但不代表沒有提供。</p>
+
+  <p class="fine">縣市與主題取自博物之島；約 20 間館沒有填座標，改用 OpenStreetMap 依地址查得，其中只能定位到路段的會標示「位置為概略」。<span id="critDate"></span>發現資料有誤，歡迎用畫面角落的回報按鈕告訴我們。</p>
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin></script>
 <script src="data.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=5"></script>
 <script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="全台博物館友善地圖" defer></script>
 </body>
 </html>
