@@ -1,0 +1,443 @@
+[
+ {
+  "name": "國立故宮博物院",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "故宮易讀版導覽手冊多冊（青銅器《走進銅話世界》、陶瓷《生活樂陶陶》、玉器《玉見國寶》、珍玩《皇帝的珍玩》、特展《看得見的紅樓夢》、共融版探索手冊《動物在哪裡？》），官網無障礙專區可免費下載列印",
+  "downloadUrl": "https://www.npm.gov.tw/Articles.aspx?sno=03010642",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "國立故宮博物院南部院區",
+  "city": "嘉義縣",
+  "inList": true,
+  "easyread": "易讀導覽手冊兩冊（《東亞茶文化：一起來找茶》《佛陀形影：一起欣賞佛教藝術》），可線上下載 PDF／有聲電子書，紙本可至 2 樓客服中心索取（數量有限）",
+  "downloadUrl": "https://south.npm.gov.tw/Visit/BarrierFree/Gui04.htm",
+  "source": "https://south.npm.gov.tw/Visit/BarrierFree/Gui04.htm",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣博物館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "2024 年與臺北市立聯合醫院合作出版《國立臺灣博物館簡介 易讀版》四冊（本館、古生物館、南門館、鐵道部園區），官網線上下載 PDF",
+  "downloadUrl": "https://www.ntm.gov.tw/News_Publish_Content.aspx?n=5540&s=218562",
+  "source": "https://accessibility.moc.gov.tw/NTM/cp.aspx?n=4773",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣博物館-本館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "《國立臺灣博物館簡介-本館 易讀版》（2024 年出版），官網線上下載 PDF",
+  "downloadUrl": "https://www.ntm.gov.tw/News_Publish_Content.aspx?n=5540&s=218562",
+  "source": "https://accessibility.moc.gov.tw/NTM/cp.aspx?n=4773",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣博物館-古生物館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "《國立臺灣博物館簡介-古生物館 易讀版》（2024 年出版），官網線上下載 PDF",
+  "downloadUrl": "https://www.ntm.gov.tw/News_Publish_Content.aspx?n=5540&s=218571",
+  "source": "https://accessibility.moc.gov.tw/NTM/cp.aspx?n=4773",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣博物館-南門館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "《國立臺灣博物館簡介-南門館 易讀版》（2024 年出版），官網線上下載 PDF",
+  "downloadUrl": "https://www.ntm.gov.tw/News_Publish_Content.aspx?n=5540&s=218573",
+  "source": "https://accessibility.moc.gov.tw/NTM/cp.aspx?n=4773",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣博物館-鐵道部園區",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "《國立臺灣博物館簡介-鐵道部園區 易讀版》（2024 年出版），官網線上下載 PDF",
+  "downloadUrl": "https://www.ntm.gov.tw/News_Publish_Content.aspx?n=5540&s=218574",
+  "source": "https://accessibility.moc.gov.tw/NTM/cp.aspx?n=4773",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣歷史博物館",
+  "city": "臺南市",
+  "inList": true,
+  "easyread": "《交換東西－臺史博易讀版導覽手冊》（常設展 13 個展點）、《臺史博簡介 易讀版》、《臺灣的信仰與神明 易讀版》，可線上下載",
+  "downloadUrl": "https://file.moc.gov.tw/001/Upload/528/relfile/12154/1409/d4fac60a-644e-4db9-a7c2-46d402a377d5.pdf",
+  "source": "https://www.nmth.gov.tw/cp.aspx?n=4235",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣文學館",
+  "city": "臺南市",
+  "inList": true,
+  "easyread": "常設展易讀導覽手冊《大家一起寫台灣的故事－文學力》、兒童文學書房易讀版《臺文館好好玩：一起來找阿虎三兄妹》（2023），可線上下載",
+  "downloadUrl": "https://event.culture.tw/userFiles/NMTL/DownloadFile/01/20074/01/20074_00.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣美術館",
+  "city": "臺中市",
+  "inList": true,
+  "easyread": "《臺灣兒童藝術基地 互動體驗空間共融版說明手冊 易讀版》（2022）；僅涵蓋兒童藝術基地，非全館導覽",
+  "downloadUrl": "https://event.culture.tw/NTMOFA/portal/ArtistSpace/R0502MAction?preview=Y&spaceId=2A001",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "國立臺灣史前文化博物館(康樂本館)",
+  "city": "臺東縣",
+  "inList": true,
+  "easyread": "文化部友善措施服務網提供「史前館簡介易讀」文件（docx）下載；為館舍簡介易讀版，非展覽導覽手冊",
+  "downloadUrl": "https://file.moc.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTQ0L3JlbGZpbGUvMTM5MDAvMTkzMC8zOWJlZmQ0OS04NGRjLTQ1MmMtYjQyYy05ZWFiYWVlMGJhYTcuZG9jeA%3d%3d&n=5Y%2by5YmN5Y2a54mp6aSo57Ch5LuL5piT6K6A57SZ5pysKOS%2frueBq%2bi7iuermeeFp%2beJh%2bWPiueJiOasiumggSkuZG9jeA%3d%3d",
+  "source": "https://accessibility.moc.gov.tw/NMP/cp.aspx?n=4753",
+  "confidence": "medium"
+ },
+ {
+  "name": "新北市立十三行博物館",
+  "city": "新北市",
+  "inList": true,
+  "easyread": "《十三行博物館易讀版導覽手冊》（常設展），可線上下載，服務臺可免費索取",
+  "downloadUrl": "https://www.sshm.ntpc.gov.tw/files/file_pool/4/0L361435642703248954/%E6%98%93%E8%AE%80%E6%89%8B%E5%86%8A%E7%B6%B2%E8%B7%AF%E4%B8%8B%E8%BC%89%E7%89%88%28%E8%B7%A8%E9%A0%81%29%282022%29.pdf",
+  "source": "https://www.sshm.ntpc.gov.tw/xmdoc?xsmsid=0G244539301206394658",
+  "confidence": "high"
+ },
+ {
+  "name": "新北市立鶯歌陶瓷博物館",
+  "city": "新北市",
+  "inList": true,
+  "easyread": "易讀導覽手冊《到鶯歌陶瓷博物館 認識陶瓷》（2023），可線上下載（A4 列印版）",
+  "downloadUrl": "https://www.ceramics.ntpc.gov.tw/files/file_pool/2/0L179506785048005583/%E9%99%B6%E5%8D%9A%E9%A4%A8%E6%98%93%E8%AE%80%E5%B0%8E%E8%A6%BD%E6%89%8B%E5%86%8A_%E4%B8%AD%E6%96%87%E9%9B%99%E9%A0%81%E7%89%88%EF%BC%88%E5%8F%AF%E7%94%A8A4%E7%9B%B4%E6%8E%A5%E5%88%97%E5%8D%B0%EF%BC%89.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "新北市立黃金博物館",
+  "city": "新北市",
+  "inList": true,
+  "easyread": "《新北市立黃金博物館 園區導覽易讀手冊》（2025），可線上下載",
+  "downloadUrl": "https://www.gep.ntpc.gov.tw/files/file_pool/1/0P330656408551917885/%E6%96%B0%E5%8C%97%E5%B8%82%E7%AB%8B%E9%BB%83%E9%87%91%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%93%A1%E5%8D%80%E5%B0%8E%E8%A6%BD%E6%98%93%E8%AE%80%E6%89%8B%E5%86%8A.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "新北市立淡水古蹟博物館",
+  "city": "新北市",
+  "inList": true,
+  "easyread": "易讀手冊兩冊：《去紅毛城參觀－紅毛城易讀手冊》《參觀淡水的砲台－滬尾礮臺手冊易讀版》（2024），可線上下載",
+  "downloadUrl": "https://www.tshs.ntpc.gov.tw/files/file_pool/1/0O324590903108869775/%E6%BB%AC%E5%B0%BE%E7%A4%AE%E8%87%BA%E6%98%93%E8%AE%80%E6%89%8B%E5%86%8A.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "紅毛城",
+  "city": "新北市",
+  "inList": true,
+  "easyread": "《去紅毛城參觀－紅毛城易讀手冊》（2024，淡水古蹟博物館製作），可線上下載",
+  "downloadUrl": "https://www.tshs.ntpc.gov.tw/files/file_pool/1/0Q042373061206394658/%E7%B4%85%E6%AF%9B%E5%9F%8E%E6%98%93%E8%AE%80%E6%89%8B%E5%86%8A.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "宜蘭縣立蘭陽博物館",
+  "city": "宜蘭縣",
+  "inList": true,
+  "easyread": "《來宜蘭走走：蘭陽博物館海之層易讀手冊》（2023，常設展海之層），可線上下載",
+  "downloadUrl": "https://www.lym.gov.tw/export/sites/lym/files/audience-service/20231108-easy01.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "新竹市玻璃工藝博物館",
+  "city": "新竹市",
+  "inList": true,
+  "easyread": "易讀手冊《認識玻璃做的藝術品》（2023），可線上下載",
+  "downloadUrl": "https://culture.hccg.gov.tw/uploaddowndoc?file=municipalnews/202309071638590.pdf&filedisplay=%E7%8E%BB%E5%B7%A5%E9%A4%A8%E6%98%93%E8%AE%80%E6%89%8B%E5%86%8A.pdf&flag=doc",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "新竹縣縣史館",
+  "city": "新竹縣",
+  "inList": true,
+  "easyread": "《一起去新竹縣史館》易讀版簡介單張（2022），可線上下載",
+  "downloadUrl": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=downloadFile&type=file&id=3465&code=797174737473717B797974727B7F747A",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "桃園市立大溪木藝生態博物館",
+  "city": "桃園市",
+  "inList": true,
+  "easyread": "「一起來大溪」易讀手冊兩冊（《拜訪老房子》《木頭做的家具》，2023），可線上下載，壹號館或服務站可索取紙本，另有易讀導覽",
+  "downloadUrl": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=downloadFile&type=file&id=3737&code=3D313D353A3D373B39353D323E383039",
+  "source": "https://www.tmaroc.org.tw/1120510/",
+  "confidence": "high"
+ },
+ {
+  "name": "中平路故事館",
+  "city": "桃園市",
+  "inList": true,
+  "easyread": "《中平路故事館》易讀手冊（2024，桃園市文化局），線上電子書",
+  "downloadUrl": "https://ebook.tycg.gov.tw/gogofinderReader/index.php?bid=288&p=1",
+  "source": "https://culture.tycg.gov.tw/news_content.aspx?n=11103&sms=14561&s=1293482",
+  "confidence": "high"
+ },
+ {
+  "name": "楊梅故事園區",
+  "city": "桃園市",
+  "inList": true,
+  "easyread": "《楊梅故事園區》易讀手冊（2024，桃園市文化局），線上電子書",
+  "downloadUrl": "https://ebook.tycg.gov.tw/gogofinderReader/index.php?bid=299&p=1",
+  "source": "https://culture.tycg.gov.tw/news_content.aspx?n=11103&sms=14561&s=1293482",
+  "confidence": "high"
+ },
+ {
+  "name": "中壢國小日式宿舍",
+  "city": "桃園市",
+  "inList": true,
+  "easyread": "《來去壢小故事森林》易讀手冊（2024，桃園市文化局；壢小故事森林即中壢國小日式宿舍），線上電子書",
+  "downloadUrl": "https://ebook.tycg.gov.tw/gogofinderReader/index.php?bid=366&p=1",
+  "source": "https://culture.tycg.gov.tw/news_content.aspx?n=11103&sms=14561&s=1293482",
+  "confidence": "high"
+ },
+ {
+  "name": "高雄市立美術館",
+  "city": "高雄市",
+  "inList": true,
+  "easyread": "《高雄市立美術館易讀手冊》（2025），官網可線上下載",
+  "downloadUrl": "https://www.kmfa.gov.tw/FileDownload/FileUpload/20251128144917877290.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "高雄市立歷史博物館",
+  "city": "高雄市",
+  "inList": true,
+  "easyread": "《高雄市立歷史博物館易讀導覽手冊》（2024 年 9 月推出，含常設展、建築特色、館舍服務），可線上下載",
+  "downloadUrl": "https://drive.google.com/file/d/1bOy-fknoc5CYgqkFa2qmr8LUaAk0d8-x/view",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "勝利星村創意生活園區",
+  "city": "屏東縣",
+  "inList": false,
+  "easyread": "導覽易讀手冊《歡迎來到勝利星村 和小P一起踏上星的旅程》（2022，屏東縣政府），可線上下載",
+  "downloadUrl": "https://spec.nptu.edu.tw/var/file/122/1122/img/4563/607950199.pdf",
+  "source": "https://crpd.sfaa.gov.tw/BulletinCtrl?func=getBulletinList&p=e_1&page=1&rows=15&c=K&t=7",
+  "confidence": "high"
+ },
+ {
+  "name": "李國鼎故居",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：李國鼎故居易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/2c52d981-e4c2-48c2-b035-cdeefdbe6105.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "孫運璿科技‧人文紀念館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：孫運璿科技‧人文紀念館易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/2595d43e-5515-4859-a28f-40b419d74b6e.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "林語堂故居",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：林語堂故居易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/975ded92-aac3-4b96-98fd-b3f45de2ad9d.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "錢穆故居",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：錢穆故居易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/a4fdd36a-7795-4bd2-ad5c-c46c6b0bc5f5.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "北投梅庭",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：北投梅庭易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/dcb22450-cd84-4893-a1a9-3047b7a52384.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "紫藤廬",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：紫藤廬易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/d214d1e9-769d-4eb1-8d9f-fc6f667b40f8.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "紀州庵文學森林",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：紀州庵文學森林易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/d13740de-140a-43da-9170-10f9fa2f497d.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "台北之家（光點台北）",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：台北之家（光點台北）易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/83d58804-05bb-4147-8168-98e69b070069.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "牯嶺街小劇場",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：牯嶺街小劇場易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/e176db58-8d51-492b-a04b-b3b9b9b451fc.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "台北偶戲館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：台北偶戲館易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/6c2e5be0-1348-4d8a-86f0-c1876c1a3e8a.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "台北當代藝術館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：台北當代藝術館易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/683b182c-a224-4a3a-b9e9-e3c0a3732266.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "臺北記憶倉庫",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：臺北記憶倉庫易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/d2950247-6ae0-4c71-846a-bf65d736ad0c.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "新北投車站",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：新北投車站易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/e8777d9f-5198-4bee-822e-6e1d0bd97caf.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "新芳春茶行",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：新芳春茶行易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/aa37cb6a-0077-4ac1-8c7d-5e9567a78822.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "松山療養所所長宿舍",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：松山療養所所長宿舍易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/acc2cc41-57e0-4daa-9890-85c076553e75.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "台北市市定古蹟撫臺街洋樓",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：撫臺街洋樓易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/9003b97d-9233-40b0-a460-3ff237cdd068.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "市長官邸藝文沙龍",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：市長官邸藝文沙龍易讀導覽手冊，文化局易讀專區可下載 PDF",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/e101cf02-8136-4ab3-9bfd-f0ea9ba4df06.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "北投溫泉博物館",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：北投溫泉博物館易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/e65f32b6-5f0d-4ece-aa55-d50570535afd.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "芝山文化生態綠園博物館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：芝山文化生態綠園易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/273d52c6-2465-4573-b2fd-2b341fafa5ff.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "剝皮寮歷史街區",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：剝皮寮歷史街區易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/10af7da0-e23d-4989-98c9-8d0d73d76365.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "西門紅樓",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：西門紅樓易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/aa609e3c-ff39-49da-8b27-d0aee12b8d07.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "松山文創園區",
+  "city": "臺北市",
+  "inList": false,
+  "easyread": "臺北市文化局「文化場館易讀手冊」：松山文創園區易讀導覽手冊，文化局易讀專區可下載 PDF（另有語音版 MP3）",
+  "downloadUrl": "https://www-ws.gov.taipei/001/Upload/686/relfile/45246/131881/48b60586-35a4-41ac-9669-267c6c34dfa0.pdf",
+  "source": "https://culture.gov.taipei/cp.aspx?n=23D6D4E4F8C47619&s=BB3F98EC1B16BBA9",
+  "confidence": "high"
+ },
+ {
+  "name": "永安藝文館",
+  "city": "臺北市",
+  "inList": true,
+  "easyread": "2026 年臺北市文化局新製易讀手冊（介紹戲劇、舞蹈、特技三種表演藝術）；截至查證時文化局易讀專區下載清單尚未列出此館",
+  "downloadUrl": "",
+  "source": "https://money.udn.com/money/story/5635/9808759",
+  "confidence": "medium"
+ }
+]

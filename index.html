@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全台博物館友善地圖｜易讀本・無障礙・社會處方箋</title>
+<meta name="description" content="幫長者、身心障礙者與帶孩子的家庭，找到適合一起去的博物館：易讀本、社會處方箋、輪椅動線、停車場、親子區，一張地圖篩選全台館所。">
+<meta property="og:title" content="全台博物館友善地圖">
+<meta property="og:description" content="易讀本・無障礙・社會處方箋，全齡都能去的博物館一次找到。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin>
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body data-view="map">
+<a class="skip" href="#list">跳到館所清單</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="seal" aria-hidden="true">館</span>
+    <div>
+      <h1>全台博物館友善地圖</h1>
+      <p class="tagline">易讀本・無障礙・社會處方箋　全齡都能去的博物館</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="fontBtn" class="ghost" aria-pressed="false" title="放大文字">大字</button>
+    <button type="button" id="aboutBtn" class="ghost">關於<span class="wide">這張地圖</span></button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel" aria-label="搜尋與館所清單">
+    <section class="controls" aria-label="篩選條件">
+      <label class="search">
+        <span class="vh">搜尋館名、地址或關鍵字</span>
+        <input type="search" id="q" placeholder="搜尋館名、地址或關鍵字" autocomplete="off">
+      </label>
+
+      <p class="label" id="pickLabel">我想找</p>
+      <div class="picks" id="picks" role="group" aria-labelledby="pickLabel"></div>
+
+      <div class="row">
+        <label><span class="vh">縣市</span><select id="city"><option value="">全部縣市</option></select></label>
+        <label><span class="vh">主題</span><select id="theme"><option value="">全部主題</option></select></label>
+        <button type="button" id="nearBtn" class="near">離我最近</button>
+      </div>
+
+      <details id="more">
+        <summary>更多篩選條件 <span id="moreCount"></span></summary>
+        <div id="groups"></div>
+      </details>
+
+      <div class="status">
+        <p id="count" aria-live="polite"></p>
+        <button type="button" id="clearBtn" class="link" hidden>清除條件</button>
+      </div>
+    </section>
+
+    <ol id="list" class="list" tabindex="-1"></ol>
+    <button type="button" id="moreBtn" class="more-btn" hidden>顯示更多館所</button>
+
+    <footer class="foot">
+      <p>館所基本資料與無障礙設施取自文化部「<a href="https://museums.moc.gov.tw/" target="_blank" rel="noopener">博物之島</a>」公開資料；易讀本、社會處方箋等特色為人工查證並附上出處。</p>
+      <p>服務內容可能調整，出發前請再向館方確認。<span id="updated"></span></p>
+    </footer>
+  </aside>
+
+  <section class="mapwrap" aria-label="地圖">
+    <div id="map"></div>
+    <div class="legend" id="legend" aria-hidden="true"></div>
+  </section>
+
+  <article id="detail" class="detail" hidden aria-live="polite" aria-label="館所介紹"></article>
+</main>
+
+<nav class="tabs" aria-label="切換檢視">
+  <button type="button" data-view="map" aria-pressed="true">地圖</button>
+  <button type="button" data-view="list" aria-pressed="false">清單與篩選</button>
+</nav>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <form method="dialog"><button class="close" aria-label="關閉">×</button></form>
+  <h2 id="aboutTitle">為什麼做這張地圖</h2>
+  <div class="about-grid">
+    <section>
+      <h3><b>1</b>博物館是全齡都能去的地方</h3>
+      <p>多數博物館採通用設計、無障礙設計，長輩、輪椅使用者、推嬰兒車的家庭都能一起參與。下雨天也不怕：大多有停車場，可以在室內慢慢逛。</p>
+    </section>
+    <section>
+      <h3><b>2</b>讓更多人知道「易讀本」</h3>
+      <p>易讀本用短句、大字和圖片，把展覽與參觀資訊說得簡單清楚。心智障礙者、小朋友、失智的長輩，都能靠它自己看懂、參與其中。</p>
+    </section>
+    <section>
+      <h3><b>3</b>博物館也能是一張「社會處方箋」</h3>
+      <p>社會處方箋（social prescribing）是由醫療或照顧人員，把人轉介到社區裡的活動，用參與和陪伴來照顧健康。走進博物館看展、動手做、聊回憶，就是其中一種。</p>
+    </section>
+  </div>
+  <h3 class="howto">怎麼用</h3>
+  <ul class="howto-list">
+    <li>點「我想找」的按鈕，一鍵篩出有易讀本、社會處方箋、輪椅好走或親子區的館。</li>
+    <li>選縣市或按「離我最近」，安排這個週末要去哪裡。</li>
+    <li>點任何一間館，可以看到開放時間、票價、友善設施，並直接開啟導航。</li>
+  </ul>
+  <p class="fine">資料說明：館所基本資料、設施與無障礙服務來自文化部「博物之島」各館自行填報的公開資料；沒有標示的項目代表「尚未填報或尚未查證」，不代表該館沒有提供。易讀本、社會處方箋、失智友善等特色由本站查證並附出處連結。發現錯誤或想補充，歡迎按右下角的回報按鈕。</p>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=3"></script>
+<script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="全台博物館友善地圖" defer></script>
+</body>
+</html>
