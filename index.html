@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin>
-<link rel="stylesheet" href="app.css?v=6">
-<link rel="stylesheet" href="immersive.css?v=2">
+<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="immersive.css?v=3">
 <meta name="theme-color" content="#040b1c">
 </head>
 <body data-view="map">
@@ -91,7 +91,7 @@
       </label>
 
       <p class="label" id="pickLabel">我想找 <button type="button" class="link crit-open">這些標籤怎麼認定？</button></p>
-      <button type="button" class="term-bar terms-open">第一次聽到「易讀本」「社會處方箋」？<b>看白話說明</b></button>
+      <button type="button" class="term-bar terms-open">「易讀本」「社會處方箋」「失智友善」是什麼？<b>看白話說明</b></button>
       <div class="picks" id="picks" role="group" aria-labelledby="pickLabel"></div>
 
       <div class="row">
@@ -165,7 +165,7 @@
 
 <dialog id="terms" aria-labelledby="termsTitle">
   <form method="dialog"><button class="close" aria-label="關閉">×</button></form>
-  <h2 id="termsTitle">兩個名詞，一次看懂</h2>
+  <h2 id="termsTitle">三個名詞，一次看懂</h2>
 
   <section class="term term-easy" id="term-easy">
     <h3>易讀本是什麼？</h3>
@@ -215,6 +215,31 @@
     </ul>
     <p><button type="button" class="btn term-go" data-k="social">看看哪些館有社會處方箋</button></p>
   </section>
+
+  <section class="term term-dementia" id="term-dementia">
+    <h3>「失智友善」在這張地圖上是什麼意思？</h3>
+    <p class="term-one">這間館有「專門為失智者和照顧者準備」的東西，而且查得到公開資料。不是指整間館通過了什麼認證。</p>
+    <h4>符合下面任何一項，就會標示</h4>
+    <ol>
+      <li><b>專屬的活動或導覽：</b>人數少、步調慢，由受過訓練的人帶，內容以看老物件、聊回憶、動手做為主。</li>
+      <li><b>專用的教具：</b>例如認知牌卡、懷舊資源箱，讓館員、據點或家人帶著長輩一起用。</li>
+      <li><b>看診後可以免費入館：</b>和醫院合作，失智長輩拿著醫師開的處方箋（或處方箋卡），可以和一位陪伴者免費參觀。</li>
+    </ol>
+    <h4>這個標示「不代表」</h4>
+    <ul>
+      <li>不是政府或任何單位發的認證，是本站依公開資料整理的。</li>
+      <li>不代表整間館的動線、指標、燈光都為失智者調整過。</li>
+      <li>不代表每位服務人員都受過失智相關訓練。</li>
+      <li>不代表隨時去都有活動。多數要先預約，或由醫院、失智據點安排。</li>
+    </ul>
+    <h4>想帶失智的家人去，可以這樣做</h4>
+    <ul>
+      <li>先看那間館的說明，裡面寫了是哪一種做法、要找誰。</li>
+      <li>出發前打電話問：現在還有沒有辦、要不要預約、個人可不可以參加。</li>
+      <li>沒有這個標示的館也可以去。挑人少的平日、時間抓短一點、先找好座位和廁所。</li>
+    </ul>
+    <p><button type="button" class="btn term-go" data-k="dementia">看看哪些館有失智友善方案</button></p>
+  </section>
 </dialog>
 
 <dialog id="criteria" aria-labelledby="critTitle">
@@ -229,7 +254,12 @@
     <dt><span class="b b-social">社會處方箋</span><small data-n="social"></small></dt>
     <dd>館方明確以「社會處方箋」「博物館處方箋」「藝術處方」等名義，與醫院或照顧單位合作。來源：各館官網與新聞稿、合作醫院公告、縣市政府新聞稿與新聞報導。多數需要醫師開立或單位轉介，一般民眾不能直接報名，參加方式寫在各館說明裡。</dd>
     <dt><span class="b b-dementia">失智友善</span><small data-n="dementia"></small></dt>
-    <dd>有專為失智者與照顧者設計的導覽、活動或教具（如記憶箱、認知牌卡）。來源同上。</dd>
+    <dd>查得到公開資料，顯示館方有專門為失智者與照顧者準備的方案，符合下列任一項：
+      <br>① 專屬的活動或導覽（人數少、步調慢，由受過訓練的人帶領）；
+      <br>② 專用的教具，如認知牌卡、懷舊資源箱；
+      <br>③ 與醫院合作，失智者憑醫師開立的處方箋可偕一位陪伴者免費入館。
+      <br>來源同上。<b>這不是認證</b>，也不代表整間館的環境、指標或全體人員都為失智者調整或受過訓練；多數方案要預約或由醫院、失智據點安排。和「社會處方箋」的差別：處方箋看的是有沒有和醫療單位合作轉介，失智友善看的是服務對象是不是失智者，兩者常常重疊。
+      <button type="button" class="link terms-open" data-t="dementia">看白話說明</button></dd>
     <dt><span class="b b-senior">樂齡方案</span><small data-n="senior"></small></dt>
     <dd>有 55 或 65 歲以上長者專屬的課程、導覽或活動。來源同上。</dd>
     <dt><span class="b">視障服務</span><span class="b">聽障服務</span><span class="b b-stroller">嬰兒車借用</span></dt>
@@ -265,8 +295,8 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin></script>
 <script src="config.js?v=2"></script>
 <script src="data.js?v=2"></script>
-<script src="app.js?v=9"></script>
-<script src="lobby.js?v=2"></script>
+<script src="app.js?v=10"></script>
+<script src="lobby.js?v=3"></script>
 <script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="全台博物館友善地圖" defer></script>
 </body>
 </html>

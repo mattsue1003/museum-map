@@ -215,3 +215,5 @@ dialog h2{font-family:var(--serif);font-weight:900;font-size:1.7rem;margin:0 0 1
   dialog{padding:1.3rem 1.1rem 1.1rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.term-dementia{background:#e3f1fb;border-color:#2f7fb8} .term-dementia h3{color:#1f6396}

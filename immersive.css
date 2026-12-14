@@ -188,3 +188,6 @@ body.in-lobby [data-oth-report]{display:none}
 /* 鍵盤焦點框跟著拱門的形狀，不要框住整塊 */
 .arch:focus-visible{outline:0}
 .arch:focus-visible .door{outline:3px solid #fff;outline-offset:5px}
+
+.term-dementia{background:rgba(120,200,255,.1);border-color:#8fd8ff} .term-dementia h3{color:#8fd8ff}
+.crit dd .link{color:var(--pri);padding:0;font-size:.9rem}

@@ -10,7 +10,7 @@
   var HALLS = [
     { pick: '有易讀本', keys: ['easy'], glyph: '讀', name: '易讀本展廳', en: 'Easy Read', desc: '短句、大字、圖片，自己就能看懂', h: '#ffa46b' },
     { pick: '社會處方箋', keys: ['social'], glyph: '箋', name: '處方箋展廳', en: 'Social Prescribing', desc: '醫師開的不只是藥，也可以是一趟博物館', h: '#c0aaff' },
-    { pick: '失智友善', keys: ['dementia'], glyph: '憶', name: '失智友善展廳', en: 'Dementia Friendly', desc: '慢慢看、聊回憶，有人陪著', h: '#8fd8ff' },
+    { pick: '失智友善', keys: ['dementia'], glyph: '憶', name: '失智友善展廳', en: 'Dementia Friendly', desc: '有為失智者和照顧者準備的活動、教具或免費入館', h: '#8fd8ff' },
     { pick: '輪椅好走', keys: ['ramp', 'wc'], glyph: '輪', name: '輪椅好走展廳', en: 'Step-free', desc: '有坡道或平順動線，也有無障礙廁所', h: '#62e0b8' },
     { pick: '帶孩子去', keys: ['kids'], glyph: '童', name: '親子展廳', en: 'With Kids', desc: '有兒童或親子區，帶孩子一起逛', h: '#ffd56b' },
     { pick: '雨天開車去', keys: ['park'], glyph: '雨', name: '雨天展廳', en: 'Rainy Day', desc: '有停車場，下雨天也能出門', h: '#74a9ff' },

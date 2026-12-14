@@ -375,7 +375,8 @@
     }
     if (m.soc) {
       var tags = [m._f.social ? '社會處方箋' : '', m._f.dementia ? '失智友善' : '', m._f.senior ? '樂齡方案' : ''].filter(Boolean).join('・');
-      h.push('<section class="spot spot-social"><h3>' + tags + ' <button type="button" class="q terms-open" data-t="social">這是什麼？</button></h3><p>' + esc(m.soc.t) + '</p><p class="spot-links">' +
+      h.push('<section class="spot spot-social"><h3>' + tags + ' <button type="button" class="q terms-open" data-t="' + (m._f.social ? 'social' : 'dementia') + '">這是什麼？</button>' +
+        (m._f.social && m._f.dementia ? ' <button type="button" class="q terms-open" data-t="dementia">失智友善的意思</button>' : '') + '</h3><p>' + esc(m.soc.t) + '</p><p class="spot-links">' +
         srcLink(m.soc.src) + '</p></section>');
     }
 
@@ -537,6 +538,7 @@
   var terms = $('terms');
   function openTerms(which) {
     if (about.open) about.close();
+    if (crit.open) crit.close();
     terms.showModal();
     var el = which && $('term-' + which);
     terms.scrollTop = el ? el.offsetTop - 12 : 0;
