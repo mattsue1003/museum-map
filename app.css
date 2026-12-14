@@ -155,7 +155,7 @@ dialog h2{font-family:var(--serif);font-weight:900;font-size:1.7rem;margin:0 0 1
 
 .label .link{font-size:.82rem;letter-spacing:0;font-weight:600;color:var(--pri);margin-left:.4rem;padding:0}
 .foot .link{color:var(--pri);padding:0;font-size:.85rem;text-align:left}
-.term-bar{display:block;width:100%;margin-top:.7rem;text-align:left;background:#fff6d9;border:1.5px solid var(--gold);border-radius:.7rem;padding:.55rem .85rem;font-size:.92rem;line-height:1.5}
+.term-bar{display:block;width:100%;margin:.7rem 0 .75rem;text-align:left;background:#fff6d9;border:1.5px solid var(--gold);border-radius:.7rem;padding:.55rem .85rem;font-size:.92rem;line-height:1.5}
 .term-bar b{color:var(--easy);text-decoration:underline;white-space:nowrap}
 .term-bar:hover{background:#ffeeb8}
 .q{border:0;background:rgba(255,255,255,.7);border-radius:99px;font-size:.78rem;font-weight:700;padding:.1rem .6rem;margin-left:.3rem;color:inherit;text-decoration:underline;vertical-align:.1em}
@@ -211,7 +211,7 @@ dialog h2{font-family:var(--serif);font-weight:900;font-size:1.7rem;margin:0 0 1
   .detail h2{font-size:1.35rem}
   .about-grid{grid-template-columns:1fr}
   .term-demo{grid-template-columns:1fr}
-  .term-bar{margin-top:.5rem;font-size:.85rem;padding:.4rem .7rem}
+  .term-bar{margin:.5rem 0 0;font-size:.85rem;padding:.4rem .7rem}
   dialog{padding:1.3rem 1.1rem 1.1rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
