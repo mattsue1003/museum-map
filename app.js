@@ -90,53 +90,175 @@
   }
 
   // ── 地圖 ─────────────────────────────────────────────
-  var map = L.map('map', { zoomControl: false, minZoom: 6, maxZoom: 18, maxBounds: [[20.5, 116.5], [27.5, 124]] })
-    .setView([23.7, 120.95], 8);
-  L.control.zoom({ position: 'bottomright' }).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者'
-  }).addTo(map);
-  var cluster = L.markerClusterGroup({
-    showCoverageOnHover: false, maxClusterRadius: 46, spiderfyOnMaxZoom: true,
-    iconCreateFunction: function (c) {
-      var n = c.getChildCount(), s = n < 10 ? 36 : n < 50 ? 44 : 52;
-      return L.divIcon({ html: '<span>' + n + '</span>', className: 'cl', iconSize: [s, s] });
-    }
-  });
-  map.addLayer(cluster);
-  var markers = {}, meMarker = null;
+  // 兩種底圖共用同一組介面 MAP：draw / highlight / focus / me / resize。
+  // config.js 填了 Google 金鑰就用 Google 地圖，否則用 OpenStreetMap（Leaflet）。
+  var CFG = window.MAP_CONFIG || {};
+  var qs = new URLSearchParams(location.search);
+  var USE_GOOGLE = qs.get('map') === 'google' || (!!CFG.googleKey && qs.get('map') !== 'osm');
+  var CENTER = { lat: 23.7, lng: 120.95 };
+  var MAP = { draw: function () {}, highlight: function () {}, focus: function () {}, me: function () {}, resize: function () {} };
+  var located = ALL.filter(function (m) { return m.lat; });
+  function colorOf(m) { return THEME_COLOR[m.theme] || '#5c6b6a'; }
 
-  function icon(m, on) {
-    var c = THEME_COLOR[m.theme] || '#5c6b6a';
-    var cls = 'pin' + (m._f.easy ? ' has-easy' : '') + (m._f.social ? ' has-social' : '') + (on ? ' on' : '');
-    return L.divIcon({
-      className: '', iconSize: [30, 38], iconAnchor: [15, 36],
-      html: '<span class="' + cls + '" style="--c:' + c + '"><i></i></span>'
-    });
-  }
-  ALL.forEach(function (m) {
-    if (!m.lat) return;
-    var mk = L.marker([m.lat, m.lng], { icon: icon(m), title: m.n, alt: m.n, keyboard: true });
-    mk.on('click', function () { openDetail(m.id, false); });
-    markers[m.id] = mk;
-  });
-
-  function drawMap(list, fit) {
-    cluster.clearLayers();
-    var layers = [];
-    list.forEach(function (m) { if (markers[m.id]) layers.push(markers[m.id]); });
-    cluster.addLayers(layers);
-    if (fit && layers.length) {
-      if (state.near) {
-        var pts = layers.slice(0, 8).map(function (l) { return l.getLatLng(); });
-        pts.push(L.latLng(state.near.lat, state.near.lng));
-        map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 14 });
-      } else if (layers.length === Object.keys(markers).length) {
-        map.setView([23.7, 120.95], window.innerWidth < 900 ? 7 : 8);
-      } else {
-        map.fitBounds(L.featureGroup(layers).getBounds(), { padding: [50, 50], maxZoom: 15 });
+  function leafletMap() {
+    var map = L.map('map', { zoomControl: false, minZoom: 6, maxZoom: 18, maxBounds: [[20.5, 116.5], [27.5, 124]] })
+      .setView([CENTER.lat, CENTER.lng], 8);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者'
+    }).addTo(map);
+    var cluster = L.markerClusterGroup({
+      showCoverageOnHover: false, maxClusterRadius: 46, spiderfyOnMaxZoom: true,
+      iconCreateFunction: function (c) {
+        var n = c.getChildCount(), s = n < 10 ? 36 : n < 50 ? 44 : 52;
+        return L.divIcon({ html: '<span>' + n + '</span>', className: 'cl', iconSize: [s, s] });
       }
+    });
+    map.addLayer(cluster);
+    var markers = {}, meMarker = null;
+    function icon(m, on) {
+      var cls = 'pin' + (m._f.easy ? ' has-easy' : '') + (m._f.social ? ' has-social' : '') + (on ? ' on' : '');
+      return L.divIcon({
+        className: '', iconSize: [30, 38], iconAnchor: [15, 36],
+        html: '<span class="' + cls + '" style="--c:' + colorOf(m) + '"><i></i></span>'
+      });
     }
+    located.forEach(function (m) {
+      var mk = L.marker([m.lat, m.lng], { icon: icon(m), title: m.n, alt: m.n, keyboard: true });
+      mk.on('click', function () { openDetail(m.id, false); });
+      markers[m.id] = mk;
+    });
+    return {
+      draw: function (list, fit) {
+        cluster.clearLayers();
+        var layers = [];
+        list.forEach(function (m) { if (markers[m.id]) layers.push(markers[m.id]); });
+        cluster.addLayers(layers);
+        if (!fit || !layers.length) return;
+        if (state.near) {
+          var pts = layers.slice(0, 8).map(function (l) { return l.getLatLng(); });
+          pts.push(L.latLng(state.near.lat, state.near.lng));
+          map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 14 });
+        } else if (layers.length === located.length) {
+          map.setView([CENTER.lat, CENTER.lng], window.innerWidth < 900 ? 7 : 8);
+        } else {
+          map.fitBounds(L.featureGroup(layers).getBounds(), { padding: [50, 50], maxZoom: 15 });
+        }
+      },
+      highlight: function (id, on) { if (markers[id]) markers[id].setIcon(icon(byId[id], on)); },
+      focus: function (m) {
+        if (!markers[m.id]) return;
+        cluster.zoomToShowLayer(markers[m.id], function () {});
+        map.setView([m.lat, m.lng], Math.max(map.getZoom(), 15));
+      },
+      me: function (p) {
+        if (meMarker) { map.removeLayer(meMarker); meMarker = null; }
+        if (p) meMarker = L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#1668e3', fillOpacity: 1 })
+          .addTo(map).bindTooltip('你的位置');
+      },
+      resize: function () { map.invalidateSize(); }
+    };
+  }
+
+  function googleMap() {
+    var G = google.maps;
+    var map = new G.Map($('map'), {
+      center: CENTER, zoom: window.innerWidth < 900 ? 7 : 8, minZoom: 6, maxZoom: 19,
+      restriction: { latLngBounds: { north: 27.5, south: 20.5, west: 116.5, east: 124 }, strictBounds: false },
+      mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: false,
+      gestureHandling: 'greedy', zoomControlOptions: { position: G.ControlPosition.RIGHT_BOTTOM }
+    });
+    function icon(m, on) {
+      var c = colorOf(m), inner = m._f.easy ? '#e2a52b' : m._f.social ? '#e3d2fb' : '#fff';
+      var ring = on ? '#1c2a29' : m._f.easy ? '#c2410c' : '#fff', rw = on ? 4 : m._f.easy ? 3.5 : 2.5;
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="46" viewBox="0 0 36 46">' +
+        '<path d="M18 43 C8 30 4 24 4 17 A14 14 0 1 1 32 17 C32 24 28 30 18 43Z" fill="' + c + '" stroke="' + ring + '" stroke-width="' + rw + '"/>' +
+        '<circle cx="18" cy="17" r="6.5" fill="' + inner + '"/></svg>';
+      var k = on ? 1.35 : 1;
+      return {
+        url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg),
+        scaledSize: new G.Size(36 * k, 46 * k), anchor: new G.Point(18 * k, 43 * k)
+      };
+    }
+    var markers = {}, meMarker = null;
+    located.forEach(function (m) {
+      var mk = new G.Marker({ position: { lat: m.lat, lng: m.lng }, icon: icon(m), title: m.n });
+      mk.addListener('click', function () { openDetail(m.id, false); });
+      markers[m.id] = mk;
+    });
+    var cluster = new markerClusterer.MarkerClusterer({
+      map: map, markers: [],
+      algorithm: new markerClusterer.SuperClusterAlgorithm({ radius: 70, maxZoom: 14 }),
+      renderer: {
+        render: function (c) {
+          var n = c.count, s = n < 10 ? 36 : n < 50 ? 44 : 52;
+          var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + s + '" height="' + s + '"><circle cx="' + s / 2 + '" cy="' + s / 2 +
+            '" r="' + (s / 2 - 2) + '" fill="#083f3a" stroke="#fff" stroke-width="3"/></svg>';
+          return new G.Marker({
+            position: c.position, zIndex: 1000 + n,
+            icon: { url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg), scaledSize: new G.Size(s, s), anchor: new G.Point(s / 2, s / 2) },
+            label: { text: String(n), color: '#fff', fontSize: '14px', fontWeight: '800' }
+          });
+        }
+      }
+    });
+    return {
+      draw: function (list, fit) {
+        cluster.clearMarkers();
+        var ms = [];
+        list.forEach(function (m) { if (markers[m.id]) ms.push(markers[m.id]); });
+        cluster.addMarkers(ms);
+        if (!fit || !ms.length) return;
+        if (!state.near && ms.length === located.length) {
+          map.setCenter(CENTER); map.setZoom(window.innerWidth < 900 ? 7 : 8); return;
+        }
+        var b = new G.LatLngBounds();
+        (state.near ? ms.slice(0, 8) : ms).forEach(function (mk) { b.extend(mk.getPosition()); });
+        if (state.near) b.extend(state.near);
+        map.fitBounds(b, 50);
+        var cap = state.near ? 14 : 15;
+        G.event.addListenerOnce(map, 'idle', function () { if (map.getZoom() > cap) map.setZoom(cap); });
+      },
+      highlight: function (id, on) {
+        if (!markers[id]) return;
+        markers[id].setIcon(icon(byId[id], on)); markers[id].setZIndex(on ? 5000 : null);
+      },
+      focus: function (m) { map.panTo({ lat: m.lat, lng: m.lng }); if (map.getZoom() < 15) map.setZoom(15); },
+      me: function (p) {
+        if (meMarker) { meMarker.setMap(null); meMarker = null; }
+        if (p) meMarker = new G.Marker({
+          map: map, position: p, title: '你的位置', zIndex: 6000,
+          icon: { path: G.SymbolPath.CIRCLE, scale: 9, fillColor: '#1668e3', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 }
+        });
+      },
+      resize: function () { G.event.trigger(map, 'resize'); }
+    };
+  }
+
+  function loadScript(src, ok, fail) {
+    var el = document.createElement('script'); el.src = src; el.async = true;
+    el.onload = ok; el.onerror = fail; document.head.appendChild(el);
+  }
+  function mapReady(m) {
+    MAP = m; render();
+    if (state.open) { MAP.highlight(state.open, true); MAP.focus(byId[state.open]); }
+    if (state.near) MAP.me(state.near);
+  }
+  function fallbackToOsm() {
+    // Google 地圖載入失敗（金鑰無效、被擋）時退回 OpenStreetMap
+    if (qs.get('map') === 'osm') return;
+    qs.set('map', 'osm'); location.replace(location.pathname + '?' + qs.toString() + location.hash);
+  }
+  function startMap() {
+    if (!USE_GOOGLE) { mapReady(leafletMap()); return; }
+    window.gm_authFailure = fallbackToOsm;
+    window.__gmapsReady = function () {
+      loadScript('https://unpkg.com/@googlemaps/markerclusterer@2.5.3/dist/index.min.js', function () {
+        document.body.classList.add('gmap'); mapReady(googleMap());
+      }, fallbackToOsm);
+    };
+    loadScript('https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(CFG.googleKey || '') +
+      '&language=zh-TW&region=TW&loading=async&callback=__gmapsReady', null, fallbackToOsm);
   }
 
   // ── 清單 ─────────────────────────────────────────────
@@ -172,7 +294,7 @@
     var nf = activeFlags().length;
     $('moreCount').textContent = nf ? '（已選 ' + nf + ' 項）' : '';
     syncButtons();
-    drawMap(current, fit !== false);
+    MAP.draw(current, fit !== false);
   }
   function syncButtons() {
     document.querySelectorAll('.chip').forEach(function (b) {
@@ -202,8 +324,8 @@
   function openDetail(id, pan) {
     var m = byId[id]; if (!m) return;
     var prev = state.open; state.open = id;
-    if (prev && markers[prev]) markers[prev].setIcon(icon(byId[prev]));
-    if (markers[id]) markers[id].setIcon(icon(m, true));
+    if (prev) MAP.highlight(prev, false);
+    MAP.highlight(id, true);
     var c = THEME_COLOR[m.theme] || '#5c6b6a', h = [];
     h.push('<div class="d-head"><button type="button" class="back" id="backBtn">← 回到清單</button>' +
       '<button type="button" class="ghost sm" id="shareBtn">複製連結</button></div>');
@@ -263,15 +385,12 @@
     };
     history.replaceState(null, '', '#' + id);
     document.title = m.n + '｜全台博物館友善地圖';
-    if (pan !== false && markers[id]) {
-      cluster.zoomToShowLayer(markers[id], function () {});
-      map.setView([m.lat, m.lng], Math.max(map.getZoom(), 15));
-    }
+    if (pan !== false && m.lat) MAP.focus(m);
     $('dTitle').focus({ preventScroll: true });
   }
   function closeDetail() {
     var id = state.open; state.open = null;
-    if (id && markers[id]) markers[id].setIcon(icon(byId[id]));
+    if (id) MAP.highlight(id, false);
     $('detail').hidden = true;
     document.body.classList.remove('detail-open');
     history.replaceState(null, '', location.pathname + location.search);
@@ -323,7 +442,7 @@
   $('clearBtn').addEventListener('click', function () {
     state.q = ''; state.city = ''; state.theme = ''; state.flags = {}; state.near = null;
     $('q').value = ''; $('city').value = ''; $('theme').value = '';
-    if (meMarker) { map.removeLayer(meMarker); meMarker = null; }
+    MAP.me(null);
     $('nearBtn').textContent = '離我最近';
     reset(); render();
   });
@@ -337,7 +456,7 @@
     var btn = this;
     if (state.near) {
       state.near = null; btn.textContent = '離我最近';
-      if (meMarker) { map.removeLayer(meMarker); meMarker = null; }
+      MAP.me(null);
       reset(); render(); return;
     }
     if (!navigator.geolocation) { alert('這個瀏覽器不支援定位，請改用縣市篩選。'); return; }
@@ -345,8 +464,7 @@
     navigator.geolocation.getCurrentPosition(function (pos) {
       btn.disabled = false; btn.textContent = '取消定位排序';
       state.near = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      meMarker = L.circleMarker([state.near.lat, state.near.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#1668e3', fillOpacity: 1 })
-        .addTo(map).bindTooltip('你的位置');
+      MAP.me(state.near);
       reset(); render();
     }, function () {
       btn.disabled = false; btn.textContent = '離我最近';
@@ -358,7 +476,7 @@
   function setView(v) {
     document.body.dataset.view = v;
     document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === v); });
-    if (v === 'map') setTimeout(function () { map.invalidateSize(); }, 60);
+    if (v === 'map') setTimeout(function () { MAP.resize(); }, 60);
   }
   document.querySelector('.tabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -372,7 +490,7 @@
     $('fontBtn').setAttribute('aria-pressed', on);
     $('fontBtn').textContent = on ? '標準字' : '大字';
     try { localStorage.setItem('museum-map-big', on ? '1' : ''); } catch (e) {}
-    setTimeout(function () { map.invalidateSize(); }, 60);
+    setTimeout(function () { MAP.resize(); }, 60);
   }
   $('fontBtn').addEventListener('click', function () { setBig(!document.documentElement.classList.contains('big')); });
   try { if (localStorage.getItem('museum-map-big')) setBig(true); } catch (e) {}
@@ -413,6 +531,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open && !about.open && !crit.open && !terms.open) closeDetail(); });
 
   render();
+  startMap();
   var hash = decodeURIComponent(location.hash.slice(1));
   if (hash && byId[hash]) openDetail(hash, true);
   else {
@@ -420,7 +539,7 @@
       if (!localStorage.getItem('museum-map-seen')) { about.showModal(); localStorage.setItem('museum-map-seen', '1'); }
     } catch (e) {}
   }
-  window.addEventListener('resize', function () { map.invalidateSize(); });
+  window.addEventListener('resize', function () { MAP.resize(); });
   window.addEventListener('hashchange', function () {
     var id = decodeURIComponent(location.hash.slice(1));
     if (id && byId[id] && id !== state.open) openDetail(id, true);
@@ -432,11 +551,11 @@
       var host = document.querySelector('[data-oth-report]');
       if (!host || !host.shadowRoot) { if (n < 20) setTimeout(function () { shrink(n + 1); }, 300); return; }
       var s = document.createElement('style');
-      s.textContent = '.fab{left:calc(var(--panel-w,440px) + 14px)!important;right:auto!important;bottom:28px!important;width:34px!important;height:34px!important;' +
+      s.textContent = '.fab{left:calc(var(--panel-w,440px) + 14px)!important;right:auto!important;bottom:40px!important;width:34px!important;height:34px!important;' +
         'min-width:0!important;padding:0!important;gap:0!important;justify-content:center!important;border-radius:50%!important;overflow:hidden!important;' +
         'font-size:0!important;white-space:nowrap!important;opacity:.8}.fab svg{width:16px!important;height:16px!important;flex:none;margin:0!important}' +
         '@media (hover:hover){.fab:hover{width:auto!important;padding:0 14px!important;gap:6px!important;font-size:13px!important;border-radius:99px!important;opacity:1}}' +
-        '@media (max-width:899px){.fab{left:12px!important;bottom:74px!important}}';
+        '@media (max-width:899px){.fab{left:12px!important;bottom:96px!important}}';
       host.shadowRoot.appendChild(s);
     })(0);
   });
