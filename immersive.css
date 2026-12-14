@@ -185,3 +185,6 @@ body.in-lobby [data-oth-report]{display:none}
   .scene,.lobby,.door{transition:none!important}
   .arch{transform:none!important}
 }
+/* 鍵盤焦點框跟著拱門的形狀，不要框住整塊 */
+.arch:focus-visible{outline:0}
+.arch:focus-visible .door{outline:3px solid #fff;outline-offset:5px}
