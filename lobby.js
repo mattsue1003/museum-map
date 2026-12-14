@@ -90,6 +90,7 @@
     });
   }
   function close(x, arch) {
+    try { localStorage.setItem('museum-map-lobby', '1'); } catch (e) {}
     applyFilter(x);
     var wait = reduce ? 0 : (arch ? 620 : 0);
     if (arch && !reduce) { arch.style.opacity = 1; arch.style.transform = 'translateZ(60px)'; arch.classList.add('go'); }
