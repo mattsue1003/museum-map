@@ -253,6 +253,16 @@
   function startMap() {
     if (!USE_GOOGLE) { mapReady(leafletMap()); return; }
     window.gm_authFailure = fallbackToOsm;
+    // 配額用完（OverQuotaMapError）等錯誤不會觸發 gm_authFailure，Google 只會在主控台報錯並蓋上警告視窗，
+    // 所以另外攔截主控台錯誤訊息、並監看警告視窗是否出現，一有就退回 OpenStreetMap。
+    var origErr = console.error;
+    console.error = function () {
+      origErr.apply(console, arguments);
+      try { if (/Google Maps JavaScript API error/.test(String(arguments[0]))) fallbackToOsm(); } catch (e) {}
+    };
+    new MutationObserver(function () {
+      if (document.querySelector('#map .dismissButton, #map .gm-err-container')) fallbackToOsm();
+    }).observe($('map'), { childList: true, subtree: true });
     window.__gmapsReady = function () {
       loadScript('https://unpkg.com/@googlemaps/markerclusterer@2.5.3/dist/index.min.js', function () {
         document.body.classList.add('gmap'); mapReady(googleMap());
