@@ -10,13 +10,57 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin>
 <link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="immersive.css?v=1">
+<meta name="theme-color" content="#040b1c">
 </head>
 <body data-view="map">
+<script>
+// 直接開某間館的連結、或網址帶 ?lobby=0 時，不顯示大廳
+if (!location.hash && !/[?&]lobby=0/.test(location.search)) document.body.classList.add('in-lobby');
+</script>
 <a class="skip" href="#list">跳到館所清單</a>
+
+<section class="lobby" id="lobby" aria-label="展館大廳">
+  <canvas aria-hidden="true"></canvas>
+  <div class="lb-top">
+    <div class="lb-mark"><i aria-hidden="true">館</i><span class="mono">Taiwan Museum Atlas</span></div>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn" id="lbFont" aria-pressed="false">大字</button>
+      <button type="button" class="lb-btn solid" id="lbMap">直接看地圖</button>
+    </div>
+  </div>
+
+  <div class="scene welcome">
+    <p class="w-script" lang="en" aria-hidden="true">Welcome to the</p>
+    <h2 class="w-title">全台博物館友善地圖</h2>
+    <p class="w-sub">易讀本、社會處方箋、無障礙設施。<br>幫長輩、身心障礙朋友和孩子，找到一起去得了的博物館。</p>
+    <div class="w-go">
+      <button type="button" class="enter" id="enterBtn">進入展館</button>
+      <button type="button" class="skip-map" id="skipMap">不看介紹，直接看地圖</button>
+    </div>
+  </div>
+
+  <div class="scene halls">
+    <div class="h-head">
+      <p class="mono">Choose a hall</p>
+      <h2>今天想找哪一種博物館？</h2>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="dots" id="dots"></div>
+    <button type="button" class="nav-arrow prev" aria-label="上一個展廳">‹</button>
+    <button type="button" class="nav-arrow next" aria-label="下一個展廳">›</button>
+  </div>
+
+  <div class="lb-bot mono">
+    <span id="lbStat"></span>
+    <span class="hide-m">點拱門進入　·　滾輪或方向鍵切換</span>
+    <span class="hide-m">資料：文化部博物之島</span>
+  </div>
+</section>
 
 <header class="top">
   <div class="brand">
@@ -215,7 +259,8 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin></script>
 <script src="config.js?v=2"></script>
 <script src="data.js?v=2"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
+<script src="lobby.js?v=1"></script>
 <script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="全台博物館友善地圖" defer></script>
 </body>
 </html>

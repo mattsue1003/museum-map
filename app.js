@@ -94,11 +94,35 @@
   // config.js 填了 Google 金鑰就用 Google 地圖，否則用 OpenStreetMap（Leaflet）。
   var CFG = window.MAP_CONFIG || {};
   var qs = new URLSearchParams(location.search);
-  var USE_GOOGLE = qs.get('map') === 'google' || (!!CFG.googleKey && qs.get('map') !== 'osm');
+  // 金鑰限定只有正式網域能用，本機預覽直接用 OpenStreetMap，不必先被 Google 拒絕一次
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var USE_GOOGLE = qs.get('map') === 'google' || (!!CFG.googleKey && qs.get('map') !== 'osm' && !LOCAL);
   var CENTER = { lat: 23.7, lng: 120.95 };
   var MAP = { draw: function () {}, highlight: function () {}, focus: function () {}, me: function () {}, resize: function () {} };
   var located = ALL.filter(function (m) { return m.lat; });
   function colorOf(m) { return THEME_COLOR[m.theme] || '#5c6b6a'; }
+
+  // Google 地圖的夜間配色，配合整站的深夜藍
+  var NIGHT = [
+    { elementType: 'geometry', stylers: [{ color: '#0b1a36' }] },
+    { elementType: 'labels.text.fill', stylers: [{ color: '#9fb4d8' }] },
+    { elementType: 'labels.text.stroke', stylers: [{ color: '#06101f' }] },
+    { featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{ color: '#2a4577' }] },
+    { featureType: 'administrative.locality', elementType: 'labels.text.fill', stylers: [{ color: '#d5e2f7' }] },
+    { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+    { featureType: 'poi.park', stylers: [{ visibility: 'on' }] },
+    { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#0e2a3a' }] },
+    { featureType: 'poi.park', elementType: 'labels', stylers: [{ visibility: 'off' }] },
+    { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#0c1f3d' }] },
+    { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#1c3260' }] },
+    { featureType: 'road', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#2c4c8c' }] },
+    { featureType: 'road.highway', elementType: 'labels.text.fill', stylers: [{ color: '#c2d3f0' }] },
+    { featureType: 'transit', elementType: 'geometry', stylers: [{ color: '#162a52' }] },
+    { featureType: 'transit.station', elementType: 'labels.text.fill', stylers: [{ color: '#f2c879' }] },
+    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#040b1c' }] },
+    { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#4f6ea3' }] }
+  ];
 
   function leafletMap() {
     var map = L.map('map', { zoomControl: false, minZoom: 6, maxZoom: 18, maxBounds: [[20.5, 116.5], [27.5, 124]] })
@@ -165,6 +189,7 @@
     var map = new G.Map($('map'), {
       center: CENTER, zoom: window.innerWidth < 900 ? 7 : 8, minZoom: 6, maxZoom: 19,
       restriction: { latLngBounds: { north: 27.5, south: 20.5, west: 116.5, east: 124 }, strictBounds: false },
+      styles: NIGHT, backgroundColor: '#06101f',
       mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: false,
       gestureHandling: 'greedy', zoomControlOptions: { position: G.ControlPosition.RIGHT_BOTTOM }
     });
@@ -546,9 +571,14 @@
   var hash = decodeURIComponent(location.hash.slice(1));
   if (hash && byId[hash]) openDetail(hash, true);
   else {
-    try {
-      if (!localStorage.getItem('museum-map-seen')) { about.showModal(); localStorage.setItem('museum-map-seen', '1'); }
-    } catch (e) {}
+    // 第一次來：等離開大廳後再跳出說明
+    var first = function () {
+      try {
+        if (!localStorage.getItem('museum-map-seen')) { about.showModal(); localStorage.setItem('museum-map-seen', '1'); }
+      } catch (e) {}
+    };
+    if (document.body.classList.contains('in-lobby')) document.addEventListener('lobby:closed', first, { once: true });
+    else first();
   }
   window.addEventListener('resize', function () { MAP.resize(); });
   window.addEventListener('hashchange', function () {
