@@ -223,7 +223,8 @@
         if (!markers[id]) return;
         markers[id].setIcon(icon(byId[id], on)); markers[id].setZIndex(on ? 5000 : null);
       },
-      focus: function (m) { map.panTo({ lat: m.lat, lng: m.lng }); if (map.getZoom() < 15) map.setZoom(15); },
+      // 不用 panTo：平移動畫還沒跑完就改縮放，地圖會停在半路上
+      focus: function (m) { map.moveCamera({ center: { lat: m.lat, lng: m.lng }, zoom: Math.max(map.getZoom(), 15) }); },
       me: function (p) {
         if (meMarker) { meMarker.setMap(null); meMarker = null; }
         if (p) meMarker = new G.Marker({
